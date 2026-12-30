@@ -1,0 +1,25 @@
+name: ReferralPlugin
+version: '${version}'
+main: com.referralplugin.ReferralPlugin
+api-version: '26.2'
+description: Sistem referral mandiri dengan kode unik otomatis, validasi playtime, batas klaim, dan anti IP sama.
+author: ReferralPlugin
+
+commands:
+ref:
+description: Lihat kode referral milikmu, daftar undangan, atau klaim kode referral.
+usage: /ref [kode|list|help]
+aliases: [referral, referal]
+permission: referral.use
+refadmin:
+description: Perintah admin untuk mengelola sistem referral.
+usage: /refadmin <info|reset|reload>
+permission: referral.admin
+
+permissions:
+referral.use:
+description: Mengizinkan penggunaan command /ref.
+default: true
+referral.admin:
+description: Mengizinkan penggunaan command /refadmin.
+default: op
