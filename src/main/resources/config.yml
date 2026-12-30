@@ -1,0 +1,132 @@
+==============================================================================
+
+Konfigurasi ReferralPlugin (Paper 26.2)
+
+Setelah edit file ini, jalankan: /refadmin reload
+
+==============================================================================
+
+code:
+
+Awalan kode (opsional, contoh: "REF-"). Biarkan "" jika tanpa awalan.
+
+prefix: ""
+
+Panjang karakter acak kode (minimal 4, maksimal 24).
+
+length: 8
+
+Karakter yang dipakai untuk membuat kode (tanpa O, 0, I, 1 agar tidak membingungkan).
+
+alphabet: "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+rules:
+
+Minimal waktu bermain (dalam menit) sebelum player baru bisa klaim /ref .
+
+Mendukung desimal untuk tes (mis. 0.5 = 30 detik). Set 0 untuk menonaktifkan.
+
+min-playtime-minutes: 10
+
+Batas waktu klaim sejak pertama kali join server (dalam jam).
+
+Mendukung desimal (mis. 0.5 = 30 menit). Set 0 untuk tanpa batas waktu.
+
+claim-window-hours: 24
+
+Tolak jika IP player baru pernah/sedang sama dengan IP pengundang.
+
+block-same-ip: true
+
+Tolak jika sudah ada player lain dari IP yang sama yang mengklaim kode pengundang ini.
+
+Ubah ke false jika banyak player asli bermain dari 1 jaringan Wi-Fi/warnet.
+
+block-duplicate-invitee-ip: true
+
+Cegah saling tukar kode antara 2 player (A mengklaim B, lalu B mengklaim A).
+
+block-mutual-referral: true
+
+Batas maksimal undangan per player. Set 0 untuk tanpa batas.
+
+max-referrals-per-player: 0
+
+rewards:
+
+Simpan hadiah pengundang di antrean database jika pengundang sedang offline.
+
+queue-offline-inviter: true
+
+Jeda (dalam detik) setelah pengundang login sebelum hadiah offline diberikan.
+
+offline-reward-delay-seconds: 2
+
+Command console untuk PLAYER LAMA (pengundang).
+
+Placeholder: %inviter%, %invitee%, %code%, %total_referrals%
+
+Bisa diganti ke command plugin lain, mis: "eco give %inviter% 5000" atau "lp user ..."
+
+inviter:
+- "give %inviter% diamond 5"
+- "xp add %inviter% 100 points"
+
+Command console untuk PLAYER BARU (pengklaim).
+
+Kosongkan menjadi [] jika player baru tidak dapat bonus.
+
+invitee:
+- "give %invitee% iron_ingot 16"
+
+==============================================================================
+
+Pesan (mendukung format MiniMessage)
+
+Set ke "" jika ingin menonaktifkan pesan tertentu.
+
+==============================================================================
+
+messages:
+prefix: "<dark_gray>[Referral]</dark_gray> "
+copy-hover: "Klik untuk menyalin kode referral"
+
+info-self: "Kode referral kamu: <copy_code></copy_code> <dark_gray>(klik untuk salin)</dark_gray>\nTotal undangan berhasil: "
+info-referred-by: "Kamu sudah memakai kode dari: "
+info-not-referred-open: "Belum klaim? Pakai /ref  (sisa waktu: )."
+info-not-referred-unlimited: "Belum klaim? Pakai /ref ."
+info-not-referred-expired: "Status klaim: Batas waktu klaim sudah habis."
+
+list-header: "Daftar player yang kamu undang ():"
+list-entry: "<dark_gray>-</dark_gray>  <dark_gray>()</dark_gray>"
+list-empty: "Belum ada player yang memakai kode referral kamu."
+list-footer: "<dark_gray>Menampilkan maksimal 25 undangan terbaru.</dark_gray>"
+
+help-player: "Perintah Referral:\n<dark_gray>-</dark_gray> /ref - Lihat kode & statistik kamu\n<dark_gray>-</dark_gray> /ref  - Klaim kode referral teman\n<dark_gray>-</dark_gray> /ref list - Lihat daftar undangan kamu"
+help-admin: "Perintah Admin:\n<dark_gray>-</dark_gray> /refadmin info  - Cek data referral player\n<dark_gray>-</dark_gray> /refadmin reset  - Reset klaim referral player\n<dark_gray>-</dark_gray> /refadmin reload - Muat ulang config.yml"
+
+claim-success-invitee: "Berhasil! Kamu telah mengklaim kode  milik ."
+inviter-reward-online: "Mantap!  telah memakai kode referral kamu. Hadiah sudah dikirim! (Total: )"
+inviter-reward-offline-claimed: "Hadiah Referral! Saat kamu offline,  memakai kode kamu. Hadiah sudah dikirim! (Total: )"
+
+error-player-only: "Perintah ini hanya bisa digunakan oleh player di dalam game."
+error-no-permission: "Kamu tidak memiliki izin untuk perintah ini."
+error-invalid-code: "Format kode referral tidak valid."
+error-code-not-found: "Kode referral  tidak ditemukan."
+error-self-referral: "Kamu tidak bisa memakai kode referral milik sendiri."
+error-already-claimed: "Kamu sudah pernah mengklaim kode referral sebelumnya."
+error-claim-in-progress: "Permintaan klaim kamu sedang diproses, tunggu sebentar."
+error-need-playtime: "Kamu harus bermain minimal  sebelum klaim. Kurang  lagi."
+error-window-expired: "Batas waktu klaim ( sejak pertama join) sudah habis."
+error-same-ip: "Tidak bisa klaim karena IP kamu sama dengan pemilik kode."
+error-duplicate-invitee-ip: "Kode ini sudah pernah diklaim dari jaringan IP yang sama."
+error-mutual-referral: "Tidak bisa saling menukar kode referral dengan player tersebut."
+error-inviter-max: "Pemilik kode sudah mencapai batas maksimal undangan ()."
+error-unknown-ip: "Alamat IP kamu tidak dapat diverifikasi saat ini."
+error-generic: "Terjadi kesalahan pada database referral. Coba lagi nanti."
+
+admin-reloaded: "Konfigurasi berhasil dimuat ulang."
+admin-player-not-found: "Data player  tidak ditemukan."
+admin-reset-success: "Klaim referral milik  berhasil direset."
+admin-reset-nothing: "Player  belum pernah mengklaim kode referral."
+admin-info: "Info Referral :\nUUID: <dark_gray></dark_gray>\nKode: \nFirst Join: <first_join>\nLast IP: \nDiklaim dari: <referred_by>\nTotal Undangan: "
